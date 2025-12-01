@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Healenium Demo Page</title>
+</head>
+<body>
+  <h1 id="headline">Healenium Demo Page</h1>
+  <p>This is a static page for automated tests.</p>
+
+  <button id="register-btn">Click me</button>
+
+  <script>
+    // Small script to allow tests to change element id if needed
+    window.changeButtonId = function(newId) {
+      var btn = document.getElementById('register-btn');
+      if (btn) {
+        btn.id = newId;
+      }
+    };
+  </script>
+</body>
+</html>

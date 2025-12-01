@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  selenium:
+    image: selenium/standalone-chrome:latest
+    container_name: selenium
+    ports:
+      - "4444:4444"
+    shm_size: '2gb'
+
+  healenium:
+    image: healenium/healenium:0.2.0
+    container_name: healenium
+    ports:
+      - "7878:7878"
+    environment:
+      - HEALENIUM_SELENIUM_HUB=http://selenium:4444
+      - HEALENIUM_STORAGE_MODE=IN_MEMORY
+    depends_on:
+      - selenium
+
+  testserver:
+    image: nginx:alpine
+    container_name: testserver
+    ports:
+      - "8081:80"
+    volumes:
+      - ./testpages:/usr/share/nginx/html:ro
+    depends_on:
+      - selenium
